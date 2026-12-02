@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>କୀର୍ତ୍ତନ ମଣ୍ଡଳୀ | 24 Prahara</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:#fff8eb;color:#3d2730}
+header{background:#5b1020;color:white;padding:18px 5%;display:flex;align-items:center;gap:12px}
+header img{width:54px;height:54px;object-fit:contain;background:white;border-radius:50%;padding:4px}
+h1{margin:0;font-size:clamp(20px,4vw,30px)}
+main{padding:30px 5%;max-width:1200px;margin:auto}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.nav a{background:#6d1525;color:white;text-decoration:none;padding:10px 16px;border-radius:9px}
+.panel{background:white;border:1px solid #ead8b4;border-radius:15px;padding:25px}
+.panel h2{color:#6d1525;margin-top:0}
+.note{background:#fff5df;border-left:5px solid #b68a36;padding:15px 18px;border-radius:8px;margin:18px 0;color:#593b20;line-height:1.9}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.controls input,.controls select{padding:12px;border:1px solid #dfc28c;border-radius:9px;font:inherit;flex:1;min-width:180px}
+.tablewrap{overflow-x:auto;margin-top:18px;border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:850px}
+th{background:#6d1525;color:white;text-align:left;white-space:nowrap}
+th,td{padding:12px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.7}
+tbody tr:nth-child(even){background:#fffaf0}
+tbody tr:hover{background:#fff1d7}
+.date{font-weight:700;color:#6d1525;white-space:nowrap}
+.program{font-weight:600;color:#70411d;white-space:nowrap}
+.count{margin-top:18px;font-weight:700;color:#6d1525}
+.empty{text-align:center;padding:25px;color:#805c50}
+footer{text-align:center;background:#3e0d18;color:#f8e6bd;padding:18px}
+footer small{display:block;margin-top:7px;color:#e8cf9b}
+@media(max-width:600px){
+main{padding:22px 4%}
+.panel{padding:16px}
+header{padding:15px 4%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" alt="Logo">
+<h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ମହୋତ୍ସବ ପରିଚାଳନା କମିଟି, ଗୁଣୁପୁର</h1>
+</header>
+
+<main>
+
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="javascript:history.back()">↩ Back</a>
+<a href="index.html">☰ Menu</a>
+</div>
+
+<section class="panel">
+
+<h2>ନାମ ସଂକୀର୍ତ୍ତନ ମଣ୍ଡଳୀ ତାଲିକା</h2>
+
+<p>ପଞ୍ଚମ ବାର୍ଷିକ ୨୪ ପ୍ରହର ଅଖଣ୍ଡ ନାମଯଜ୍ଞ ମହୋତ୍ସବ – ୨୦୨୬</p>
+
+<div class="note">
+<strong>ଟିପ୍ପଣୀ:</strong>
+ପୂର୍ବ ପ୍ରସ୍ତୁତ ତାଲିକାରେ ଥିବା କେତେକ କୀର୍ତ୍ତନ ମଣ୍ଡଳୀ ମହୋତ୍ସବରେ ଯୋଗଦେଇନଥିବା ବେଳେ, ତାଲିକାରେ ନଥିବା କେତେକ ନୂତନ କୀର୍ତ୍ତନ ମଣ୍ଡଳୀ ମଧ୍ୟ ଯୋଗଦେଇଥିଲେ। ତେଣୁ ଏହି ତାଲିକାଟି କେବଳ ଉପଲବ୍ଧ ତଥ୍ୟ ଆଧାରରେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି।
+</div>
+
+<div class="controls">
+<input type="search" id="search" placeholder="ମଣ୍ଡଳୀ ନାମ / ତାରିଖ / ପ୍ରହରୀ ଖୋଜନ୍ତୁ">
+
+<select id="dateFilter">
+<option value="all">ସମସ୍ତ ତାରିଖ</option>
+<option value="୧୮.୧୧.୨୬">୧୮ ନଭେମ୍ବର ୨୦୨୬</option>
+<option value="୧୯.୧୧.୨୬">୧୯ ନଭେମ୍ବର ୨୦୨୬</option>
+<option value="୨୦.୧୧.୨୬">୨୦ ନଭେମ୍ବର ୨୦୨୬</option>
+<option value="୨୧.୧୧.୨୬">୨୧ ନଭେମ୍ବର ୨୦୨୬</option>
+<option value="୨୨.୧୧.୨୬">୨୨ ନଭେମ୍ବର ୨୦୨୬</option>
+</select>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>କ୍ରମ</th>
+<th>ତାରିଖ</th>
+<th>ବାର / ତିଥି</th>
+<th>କାର୍ଯ୍ୟକ୍ରମ</th>
+<th>ସମୟ</th>
+<th>ମଣ୍ଡଳୀ ନାମ</th>
+<th>ଦାୟିତ୍ୱ</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+
+<p class="count" id="total"></p>
+
+</section>
+</main>
+
+<footer>
+🙏 ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଚରଣରେ ସମର୍ପିତ।
+<small>Designed &amp; Developed by Rabi Narayan Panda</small>
+</footer>
+
+<script>
+const data = [
+["୧୮.୧୧.୨୬","ଅଷ୍ଟମୀ ତିଥି (ବୁଧବାର)","କଳସ ଯାତ୍ରା","ଅପରାହ୍ନ ୨:୩୦","ଯାତ୍ରା ଶବର , ଶଙ୍କର ଶବର , ଗୁଡାରି ବ୍ଲକ",""],
+
+["୧୮.୧୧.୨୬","ଅଷ୍ଟମୀ ତିଥି (ବୁଧବାର)","ଅଧିବାସ","ରାତ୍ର ୯:୩୦ ରୁ","ମଦନ ମୋହନ ସଂକିର୍ତ୍ତନ ମଣ୍ଡଳୀ, ଗୁଣୁପୁର","କେଶବ ଅଧିକାରୀ , ବୃନ୍ଦା ଗୁରୁ , ବିଭୀଷଣ ଗୁରୁ"],
+
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୧ମ ପ୍ରହରୀ","ସକାଳ ୬ ରୁ ୯ (୩ଘଣ୍ଟା)","ପଗଡବିଲି",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୨ୟ ପ୍ରହରୀ","୯ ରୁ ୧୨ (୩ଘଣ୍ଟା)","ଝରା",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୩ୟ ପ୍ରହରୀ","ଅପରାହ୍ନ ୧୨ ରୁ ୩ (୩ଘଣ୍ଟା)","ପଂଡୁରୁତାଲା",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୪ର୍ଥ ପ୍ରହରୀ","୩ ରୁ ୬ (୩ଘଣ୍ଟା)","ମାର୍କମା ସାହି, ପଦ୍ମପୁର",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୫ମ ପ୍ରହରୀ","୬ ରୁ ୮ (୨ ଘଣ୍ଟା)","ସିଂଗବାଇ",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୫ମ ପ୍ରହରୀ","୮ ରୁ ୧୦ (୨ ଘଣ୍ଟା)","ଖାଣ୍ଡବା",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୬ଷ୍ଠ ପ୍ରହରୀ","୧୦-୧୨ (୨ ଘଣ୍ଟା)","ତରାମାଳ , ଢ଼େପାଗୁଡା",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୭ମ ପ୍ରହରୀ","୧୨-୩ (୩ ଘଣ୍ଟା)","ଅରେଇ",""],
+["୧୯.୧୧.୨୬","ନବମୀ (ଗୁରବାର)","୮ମ ପ୍ରହରୀ","୩-୬ (୩ ଘଣ୍ଟା)","ଗୁଲୁଣ୍ଠି",""],
+
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୧ମ ପ୍ରହରୀ","ସକାଳ ୬ ରୁ ୯ (୩ଘଣ୍ଟା)","ମଦନ ମୋହନ ସଂକୀର୍ତନ ମଣ୍ଡଳୀ","ବାବୁଲି ଗୁରୁ , ଶିବାନନ୍ଦ ଗୁରୁ , ଦିବ୍ୟ ଗୁରୁ"],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୨ୟ ପ୍ରହରୀ","୯ ରୁ ୧୧ (୨ ଘଣ୍ଟା)","ମରାଠିଗୁଡ଼ା",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୩ୟ ପ୍ରହରୀ","ଅପରାହ୍ନ ୧୧ ରୁ ୧ (୨ ଘଣ୍ଟା)","ନାଇରା",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୪ର୍ଥ ପ୍ରହରୀ","୧ ରୁ ୩(୩ ଘଣ୍ଟା)","ଚାଲକମ୍ବା",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୫ମ ପ୍ରହରୀ","୩ ରୁ ୬ (୨ ଘଣ୍ଟା)","ଗରଣ୍ଡା , ଗୁଲୁମୁଣ୍ଡା",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୫ମ ପ୍ରହରୀ","୬ ରୁ ୮ (୨ ଘଣ୍ଟା)","ଡେରିଗାଁ",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୬ଷ୍ଠ ପ୍ରହରୀ","୮ ରୁ ୧୦ (୨ ଘଣ୍ଟା)","ଭାଲେରୀ",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୬ଷ୍ଠ ପ୍ରହରୀ","୧୦ ରୁ ୧୨ (୨ ଘଣ୍ଟା)","ସିଙ୍ଗିଡି",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୭ମ ପ୍ରହରୀ","୧୨ ରୁ ୩ (୩ ଘଣ୍ଟା)","ସୀତାପୁର",""],
+["୨୦.୧୧.୨୬","ଦଶମୀ(ଶୁକ୍ରବାର)","୮ମ ପ୍ରହରୀ","୩ ରୁ ୬ ( ୩ ଘଣ୍ଟା )","ନାଉଡା",""],
+
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୧ମ ପ୍ରହରୀ","ସକାଳ ୬ ରୁ ୯ (୩ଘଣ୍ଟା)","ବାଡ଼ିଙ୍ଗା","ପ୍ରଶାନ୍ତ ପାତ୍ର , ବିଭୀଷଣ ଦୋରା , ସନ୍ତୋଷ ମିଶ୍ର"],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୨ୟ ପ୍ରହରୀ","୯ ରୁ ୧୨ (୩ଘଣ୍ଟା)","ତୃକାଣିଗୁଡା",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୩ୟ ପ୍ରହରୀ","ଅପରାହ୍ନ ୧୨ ରୁ ୩ (୩ଘଣ୍ଟା)","ଅମଡିଙ୍ଗ",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୪ର୍ଥ ପ୍ରହରୀ","୩ ରୁ ୫ (୨ ଘଣ୍ଟା)","ସାରା /ନୁଆଁ ବାଡ଼ିଗାଁ",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୫ମ ପ୍ରହରୀ","ସନ୍ଧ୍ୟା ୫ ରୁ ୮ (୩ ଘଣ୍ଟା)","ବଡ଼ ହୁମା",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୬ଷ୍ଠ ପ୍ରହରୀ","ରାତ୍ର ୮ ରୁ ୧୦ (୨ ଘଣ୍ଟା)","ରାଜ ବିକ୍ରମପୁର",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୭ମ ପ୍ରହରୀ","ରାତ୍ର ୧୦ ରୁ ୧୨ (୨ ଘଣ୍ଟା)","ପାଲସିଂ",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୭ମ ପ୍ରହରୀ","ରାତ୍ର ୧୨ ରୁ ୨ (୨ ଘଣ୍ଟା)","ଜଗନ୍ନାଥପୁର",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୮ମ ପ୍ରହରୀ","୨ ରୁ ୪ (୨ ଘଣ୍ଟା)","ନାଉଡା , ଅଲଡା",""],
+["୨୧.୧୧.୨୬","ଏକାଦଶୀ(ଶନିବାର)","୮ମ ପ୍ରହରୀ","ପ୍ରାତଃ ୪ ରୁ ୬ (୨ ଘଣ୍ଟା)","ପୁରଟିଗୁଡା , ଖିତିଙ୍ଗ",""],
+
+["୨୨.୧୧.୨୬","ଦ୍ୱାଦଶୀ ତିଥି(ରବିବାର)","ନଗରୀ","ସକାଳ ୮ ରୁ","ଗୁଡ଼ାରୀ ବନବାସୀ",""]
+];
+
+function esc(value){
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function render(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+const selectedDate=document.getElementById("dateFilter").value;
+
+const filtered=data.filter(row=>{
+const matchesSearch=!q || row.join(" ").toLowerCase().includes(q);
+const matchesDate=selectedDate==="all" || row[0]===selectedDate;
+return matchesSearch && matchesDate;
+});
+
+document.getElementById("rows").innerHTML=filtered.length
+?filtered.map((row,index)=>`
+<tr>
+<td>${index+1}</td>
+<td class="date">${esc(row[0])}</td>
+<td>${esc(row[1])}</td>
+<td class="program">${esc(row[2])}</td>
+<td>${esc(row[3])}</td>
+<td>${esc(row[4])}</td>
+<td>${esc(row[5]) || "—"}</td>
+</tr>`).join("")
+:'<tr><td colspan="7" class="empty">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ।</td></tr>';
+
+document.getElementById("total").textContent=
+"ମୋଟ ତାଲିକାଭୁକ୍ତ କାର୍ଯ୍ୟକ୍ରମ / ମଣ୍ଡଳୀ ଏଣ୍ଟ୍ରି: "+filtered.length;
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("dateFilter").addEventListener("change",render);
+render();
+</script>
+
+</body>
+</html>
