@@ -1,0 +1,7 @@
+24 Prahara 2026 Excel snapshot imported into static website tables.
+Membership records: 200; total recorded amount: ₹765,239
+Normal receipts: 400; total recorded amount: ₹185,112
+Donations records: 38
+Expense entries: 123
+Kirtana sheet excluded as requested. No phone numbers or member addresses included in public membership table.
+Note: static snapshot means future spreadsheet edits will not automatically update website; files must be re-uploaded when data changes.
