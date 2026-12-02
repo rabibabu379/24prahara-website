@@ -1,1 +1,278 @@
-<!DOCTYPE html><html lang="or"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ଦାନ ବିବରଣୀ | 24 Prahara</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:#fff8eb;color:#3d2730}header{background:#5b1020;color:white;padding:18px 5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:54px;height:54px;object-fit:contain;background:white;border-radius:50%;padding:4px}h1{margin:0;font-size:clamp(20px,4vw,30px)}main{padding:28px 5%;max-width:1100px;margin:auto}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.nav a,.btn{background:#6d1525;color:white;text-decoration:none;padding:10px 16px;border-radius:9px;border:0;cursor:pointer}.panel{background:white;border:1px solid #ead8b4;border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px #5b102010}.panel h2{color:#6d1525;margin:0 0 14px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.controls input,.controls select{padding:11px;border:1px solid #d8c5a5;border-radius:9px;font:inherit;flex:1;min-width:160px}.status{font-weight:700;padding:8px 12px;border-radius:20px;display:inline-block;background:#eee}.live{background:#e2f6e8;color:#176b35}.error{background:#ffe6e6;color:#a40000}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 10px;border-bottom:1px solid #eee;text-align:left}th{background:#f7ecd8;color:#5b1020}footer{text-align:center;background:#3e0d18;color:#f8e6bd;padding:18px}.muted{color:#75656a}@media(max-width:600px){main{padding:20px 4%}.panel{padding:16px}}</style></head><body><header><img src="logo.png" alt="Logo"><h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ମହୋତ୍ସବ ପରିଚାଳନା କମିଟି, ଗୁଣୁପୁର</h1></header><main><div class="nav"><a href="index.html">🏠 Home</a><a href="javascript:history.back()">↩ Back</a><a href="index.html">☰ Menu</a></div><section class="panel"><h2>ଦାନ ବିବରଣୀ</h2><p>ନଗଦ ଓ ସାମଗ୍ରୀ ଦାନର ବିବରଣୀ</p><div><span id="status" class="status">Data Loading…</span></div><div class="controls"><input id="search" placeholder="ଦାତାଙ୍କ ନାମ / ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ"><select id="type"><option value="">ସମସ୍ତ ଦାନ</option><option value="cash">ନଗଦ ଦାନ</option><option value="item">ସାମଗ୍ରୀ ଦାନ</option></select><button class="btn" id="refresh">↻ Refresh</button></div><div class="tablewrap"><table><thead><tr><th>କ୍ରମିକ</th><th>ଦାତାଙ୍କ ନାମ</th><th>ଦାନ ପ୍ରକାର</th><th>ସାମଗ୍ରୀ</th><th>ପରିମାଣ</th><th>ରାଶି</th></tr></thead><tbody id="rows"><tr><td colspan="6">Data loading…</td></tr></tbody></table></div><p class="muted" id="count"></p></section></main><footer>ଗୁଜବରେ ବିଶ୍ୱାସ ନ କରି, ପ୍ରମାଣ ମାଗନ୍ତୁ।<br><small>Website Designed &amp; Developed by Rabi</small></footer><script>const API='https://script.google.com/macros/s/AKfycbxJHFvJ7uQCo1tmON660ITNqkR8b7drviS2Is7I7IyhxKvO_n9JfnivO_UtT33lGtnv/exec';let all=[];const status=document.getElementById('status');function val(x){return x==null?'':String(x)}function render(){const q=document.getElementById('search').value.toLowerCase(),t=document.getElementById('type').value;let list=all.filter(d=>{const name=val(d.donorName||d.name).toLowerCase(),item=val(d.itemName).toLowerCase(),typ=val(d.donationType).toLowerCase();const cash=typ.includes('cash')||typ.includes('ନଗଦ')||(!d.itemName&&d.amount);const isItem=!!d.itemName||typ.includes('item')||typ.includes('ସାମଗ୍ରୀ');return(!q||name.includes(q)||item.includes(q)||typ.includes(q))&&(!t||(t==='cash'&&cash)||(t==='item'&&isItem))});document.getElementById('rows').innerHTML=list.length?list.map((d,i)=>`<tr><td>${val(d.serial||i+1)}</td><td>${val(d.donorName||d.name)}</td><td>${val(d.donationType)}</td><td>${val(d.itemName)}</td><td>${val(d.quantity)} ${val(d.unit)}</td><td>${d.amount?('₹'+val(d.amount)):''}</td></tr>`).join(''):'<tr><td colspan="6">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';document.getElementById('count').textContent=`ଦେଖାଯାଉଥିବା ରେକର୍ଡ: ${list.length}`;}async function load(){status.textContent='Data Loading…';status.className='status';try{const res=await fetch(API+'?action=data&callback=');const text=await res.text();let data;try{data=JSON.parse(text)}catch{const match=text.match(/\{[\s\S]*\}/);if(!match)throw new Error('Invalid API response');data=JSON.parse(match[0])}all=data.donations||data.donationData||[];status.textContent='Live';status.className='status live';render()}catch(e){status.textContent='Connection Error';status.className='status error';document.getElementById('rows').innerHTML='<tr><td colspan="6">API connection ହୋଇନାହିଁ। Refresh କରନ୍ତୁ କିମ୍ବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</td></tr>';document.getElementById('count').textContent='';}}document.getElementById('search').addEventListener('input',render);document.getElementById('type').addEventListener('change',render);document.getElementById('refresh').addEventListener('click',load);load();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ଦାନ ବିବରଣୀ | ୨୪ ପ୍ରହର</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.donation-main{max-width:1100px;margin:24px auto;padding:0 14px}
+.page-title{background:#f5ead4;border:1px solid #d6b46c;border-radius:12px;padding:16px 18px;margin-bottom:18px;color:#741827}
+.panel{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:18px;margin-bottom:18px}
+.panel h2{color:#651b24;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:15px}
+.stat strong{display:block;font-size:24px;color:#651b24;margin-top:5px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.controls input,.controls select{padding:11px 12px;border:1px solid #c9a67c;border-radius:8px;font:inherit;flex:1;min-width:180px;background:#fff}
+.btn{background:#651b24;color:white;border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer}
+.tablewrap{overflow:auto;background:#fff;border:1px solid #e4c9a4;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:700px}
+th,td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#651b24;color:#fff;position:sticky;top:0}
+tr:nth-child(even){background:#fffaf4}
+.status{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;background:#f4e5d1;color:#651b24}
+.live{background:#e2f6e8;color:#176b35}
+.error{background:#ffe6e6;color:#a40000}
+.note{background:#fff7e7;border:1px solid #d8b66d;color:#65461c;padding:12px 15px;border-radius:10px;margin:14px 0}
+.muted{color:#75656a}
+@media(max-width:650px){
+ .stats{grid-template-columns:1fr 1fr}
+ .stat strong{font-size:20px}
+ .donation-main{padding:0 10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo" style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px" onerror="this.style.display='none'">
+  <div>
+    <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
+    <p>ପଞ୍ଚମ ବାର୍ଷିକ • ଗୁଣପୁର, ଓଡ଼ିଶା</p>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="membership.html">Membership</a>
+  <a href="receipts.html">Receipts</a>
+  <a href="donations.html">Donations</a>
+  <a href="kirtan.html">Kirtan Mandali</a>
+  <a href="notice.html">Notice</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="committee.html">Committee</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="kharcha.html">Kharcha</a>
+</nav>
+
+<div class="notice-scroll">
+  <span>ଗୁଜବରେ ବିଶ୍ୱାସ କରନ୍ତୁ ନାହିଁ। ଗୁଜବ ପ୍ରଚାର କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପ୍ରମାଣ ମାଗନ୍ତୁ। ସତ୍ୟକୁ ଜାଣନ୍ତୁ, ଦାୟିତ୍ୱବାନ ହୁଅନ୍ତୁ।</span>
+</div>
+
+<main class="donation-main">
+
+  <div class="page-title">
+    <h2>🙏 ଦାନ ବିବରଣୀ</h2>
+    <p>ନଗଦ ଓ ସାମଗ୍ରୀ ଦାନର ବିବରଣୀ</p>
+  </div>
+
+  <div class="note">
+    ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ରକ୍ଷା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। କେବଳ ଶେଷ ନାମ ପ୍ରଦର୍ଶିତ ହେବ।
+  </div>
+
+  <div class="panel">
+    <div>
+      <span id="status" class="status">Data Loading…</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        ମୋଟ ରେକର୍ଡ
+        <strong id="totalCount">—</strong>
+      </div>
+      <div class="stat">
+        ଦେଖାଯାଉଥିବା ରେକର୍ଡ
+        <strong id="visibleCount">—</strong>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="ଦାତାଙ୍କ ନାମ / ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ">
+
+      <select id="type">
+        <option value="">ସମସ୍ତ ଦାନ</option>
+        <option value="cash">ନଗଦ ଦାନ</option>
+        <option value="item">ସାମଗ୍ରୀ ଦାନ</option>
+      </select>
+
+      <button class="btn" id="refresh">↻ Refresh</button>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>କ୍ରମିକ</th>
+            <th>ଦାତାଙ୍କ ନାମ</th>
+            <th>ଦାନ ପ୍ରକାର</th>
+            <th>ସାମଗ୍ରୀ</th>
+            <th>ପରିମାଣ</th>
+            <th>ରାଶି (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr>
+            <td colspan="6" style="text-align:center">Data loading…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="muted" id="count"></p>
+  </div>
+
+</main>
+
+<footer>
+  <strong>🙏 ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଚରଣରେ ସମର୍ପିତ।</strong>
+  <div class="dev">Designed &amp; Developed by Rabi Narayan Panda</div>
+</footer>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbxJHFvJ7uQCo1tmON660ITNqkR8b7drviS2Is7I7IyhxKvO_n9JfnivO_UtT33lGtnv/exec';
+
+let all=[];
+
+const statusEl=document.getElementById('status');
+
+function val(x){
+  return x==null?'':String(x);
+}
+
+function escapeHTML(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+/* Donor name privacy */
+function maskName(name){
+  const parts=val(name).trim().split(/\s+/).filter(Boolean);
+
+  if(!parts.length) return '—';
+  if(parts.length===1) return '*';
+
+  const surname=parts[parts.length-1];
+  return parts.slice(0,-1).map(()=>'*').join(' ')+' '+surname;
+}
+
+function render(){
+
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const t=document.getElementById('type').value;
+
+  const list=all.filter(d=>{
+
+    const name=val(d.donorName||d.name).toLowerCase();
+    const item=val(d.itemName).toLowerCase();
+    const typ=val(d.donationType).toLowerCase();
+
+    const cash=typ.includes('cash') ||
+      typ.includes('ନଗଦ') ||
+      (!d.itemName && d.amount);
+
+    const isItem=!!d.itemName ||
+      typ.includes('item') ||
+      typ.includes('ସାମଗ୍ରୀ');
+
+    const searchMatch=!q||
+      name.includes(q)||
+      item.includes(q)||
+      typ.includes(q);
+
+    const typeMatch=!t||
+      (t==='cash'&&cash)||
+      (t==='item'&&isItem);
+
+    return searchMatch&&typeMatch;
+  });
+
+  document.getElementById('rows').innerHTML=list.length
+    ?list.map((d,i)=>{
+
+      const donor=maskName(d.donorName||d.name);
+
+      return `<tr>
+        <td>${escapeHTML(d.serial||i+1)}</td>
+        <td>${escapeHTML(donor)}</td>
+        <td>${escapeHTML(d.donationType)}</td>
+        <td>${escapeHTML(d.itemName)}</td>
+        <td>${escapeHTML([val(d.quantity),val(d.unit)].filter(Boolean).join(' '))}</td>
+        <td>${d.amount?'₹'+Number(d.amount).toLocaleString('en-IN'):''}</td>
+      </tr>`;
+
+    }).join('')
+    :'<tr><td colspan="6" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
+
+  document.getElementById('totalCount').textContent=all.length;
+  document.getElementById('visibleCount').textContent=list.length;
+
+  document.getElementById('count').textContent=
+    `ମୋଟ ${list.length}ଟି ରେକର୍ଡ ଦେଖାଯାଉଛି।`;
+}
+
+async function load(){
+
+  statusEl.textContent='Data Loading…';
+  statusEl.className='status';
+
+  try{
+
+    const res=await fetch(API+'?action=data&callback=');
+
+    if(!res.ok) throw new Error('Network response error');
+
+    const text=await res.text();
+
+    let data;
+
+    try{
+      data=JSON.parse(text);
+    }catch{
+      const match=text.match(/\{[\s\S]*\}/);
+      if(!match) throw new Error('Invalid API response');
+      data=JSON.parse(match[0]);
+    }
+
+    all=data.donations||data.donationData||[];
+
+    if(!Array.isArray(all)){
+      throw new Error('Invalid donation data');
+    }
+
+    statusEl.textContent='Live Data';
+    statusEl.className='status live';
+
+    render();
+
+  }catch(e){
+
+    statusEl.textContent='Connection Error';
+    statusEl.className='status error';
+
+    document.getElementById('rows').innerHTML=
+      '<tr><td colspan="6" style="text-align:center;padding:22px">API connection ହୋଇନାହିଁ। Refresh କରନ୍ତୁ କିମ୍ବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</td></tr>';
+
+    document.getElementById('totalCount').textContent='—';
+    document.getElementById('visibleCount').textContent='—';
+    document.getElementById('count').textContent='';
+  }
+}
+
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('type').addEventListener('change',render);
+document.getElementById('refresh').addEventListener('click',load);
+
+load();
+</script>
+
+</body>
+</html>
