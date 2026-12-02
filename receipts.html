@@ -1,8 +1,613 @@
-<!DOCTYPE html><html lang="or"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ରସିଦ ବହି | 24 Prahara</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:#fff8eb;color:#3d2730}header{background:#5b1020;color:white;padding:18px 5%;display:flex;align-items:center;gap:12px}header img{width:54px;height:54px;object-fit:contain;background:white;border-radius:50%;padding:4px}h1{margin:0;font-size:clamp(20px,4vw,30px)}main{padding:28px 5%;max-width:1100px;margin:auto}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.nav a,.btn{background:#6d1525;color:white;text-decoration:none;padding:10px 16px;border-radius:9px;border:0;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid #ead8b4;border-radius:15px;padding:18px}.stat strong{display:block;font-size:26px;color:#6d1525}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.controls input,.controls select{padding:12px;border:1px solid #d9c49a;border-radius:9px;font-size:16px;flex:1;min-width:170px}.tablewrap{overflow-x:auto;background:white;border:1px solid #ead8b4;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px;border-bottom:1px solid #eee;font-size:15px}th{background:#6d1525;color:#fff}tr:last-child td{border-bottom:0}.status{padding:20px;text-align:center;color:#765b50}.muted{color:#806b66;font-size:13px}footer{text-align:center;background:#3e0d18;color:#f8e6bd;padding:18px}@media(max-width:600px){main{padding:22px 4%}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}}</style></head><body><header><img src="logo.png" alt="Logo"><h1>ରସିଦ ବହି ତାଲିକା</h1></header><main><div class="nav"><a href="index.html">🏠 Home</a><a href="javascript:history.back()">↩ Back</a><a href="index.html">☰ Menu</a></div><h2>ସାଧାରଣ ରସିଦ ବହି (Normal Receipts)</h2><p class="muted">NBook 1–4 ର ରସିଦ ବିବରଣୀ | Search ଓ Book filter ବ୍ୟବହାର କରନ୍ତୁ</p><div class="stats"><div class="stat">ମୋଟ ରସିଦ<strong id="count">—</strong></div><div class="stat">ମୋଟ ରାଶି<strong id="sum">—</strong></div><div class="stat">Data Status<strong id="state">Loading…</strong></div></div><div class="controls"><input id="search" placeholder="ନାମ କିମ୍ବା Receipt No. ଖୋଜନ୍ତୁ"><select id="book"><option value="all">ସମସ୍ତ Book</option><option value="1">Book 1</option><option value="2">Book 2</option><option value="3">Book 3</option><option value="4">Book 4</option></select><button class="btn" onclick="loadData()">↻ Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Receipt No.</th><th>ନାମ</th><th>ରାଶି (₹)</th><th>Status</th><th>Book</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="status">Google Sheets ରୁ data ଆସୁଛି…</td></tr></tbody></table></div><p class="muted">ସୂଚନା: ଏହି page ର data Google Sheet/API ରୁ live load ହେବ।</p></main><footer>ଗୁଜବରେ ବିଶ୍ୱାସ ନ କରି, ପ୍ରମାଣ ମାଗନ୍ତୁ।</footer><script>
-const API='https://script.google.com/macros/s/AKfycbxJHFvJ7uQCo1tmON660ITNqkR8b7drviS2Is7I7IyhxKvO_n9JfnivO_UtT33lGtnv/exec';let receipts=[];
-function val(o,keys){for(const k of keys){if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!== '')return o[k]}return ''}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function normalize(data){let list=data.receipts||data.normalReceipts||data.receiptList||data.data||[];if(!Array.isArray(list))list=[];return list.map(r=>{let receipt=val(r,['receiptNo','receipt','receipt_number','Receipt No','receiptNumber','serial']);let n=parseInt(String(receipt).replace(/\D/g,''),10);let book=val(r,['book','bookNo','bookNumber','receiptBook'])||(n>=301?4:n>=201?3:n>=101?2:1);return {receipt,name:val(r,['name','memberName','donorName','Name']),amount:Number(val(r,['amount','Amount','paidAmount']))||0,status:val(r,['status','Status','receiptStatus'])||'—',book}}).filter(r=>r.receipt||r.name)}
-function render(){let q=document.getElementById('search').value.trim().toLowerCase(),b=document.getElementById('book').value;let filtered=receipts.filter(r=>(b==='all'||String(r.book)===b)&&(!q||String(r.name).toLowerCase().includes(q)||String(r.receipt).toLowerCase().includes(q)));document.getElementById('rows').innerHTML=filtered.length?filtered.map(r=>`<tr><td>${esc(r.receipt)}</td><td>${esc(r.name)}</td><td>₹${r.amount.toLocaleString('en-IN')}</td><td>${esc(r.status)}</td><td>Book ${r.book}</td></tr>`).join(''):'<tr><td colspan="5" class="status">କୌଣସି data ମିଳିଲା ନାହିଁ</td></tr>';document.getElementById('count').textContent=filtered.length;document.getElementById('sum').textContent='₹'+filtered.reduce((a,r)=>a+r.amount,0).toLocaleString('en-IN')}
-function loadData(){document.getElementById('state').textContent='Loading…';let cb='receipt_cb_'+Date.now();window[cb]=data=>{receipts=normalize(data);document.getElementById('state').textContent='Live';render();delete window[cb]};let s=document.createElement('script');s.src=API+'?action=data&callback='+cb;s.onerror=()=>{document.getElementById('state').textContent='Error';document.getElementById('rows').innerHTML='<tr><td colspan="5" class="status">API data load ହୋଇପାରିଲା ନାହିଁ।</td></tr>'};document.body.appendChild(s)}
-document.getElementById('search').addEventListener('input',render);document.getElementById('book').addEventListener('change',render);loadData();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ରସିଦ ବହି | ୨୪ ପ୍ରହର</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.receipt-main{max-width:1100px;margin:24px auto;padding:0 14px}
+.page-title{background:#f5ead4;border:1px solid #d6b46c;border-radius:12px;padding:16px 18px;margin:0 0 18px;color:#741827}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:16px}
+.stat strong{display:block;font-size:25px;color:#651b24;margin-top:5px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.controls input,.controls select{padding:11px 12px;border:1px solid #c9a67c;border-radius:8px;font:inherit;flex:1;min-width:180px;background:#fff}
+.tablewrap{overflow:auto;background:#fff;border:1px solid #e4c9a4;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#651b24;color:#fff;position:sticky;top:0}
+tr:nth-child(even){background:#fffaf4}
+.status-pill{display:inline-block;background:#f4e5d1;color:#651b24;padding:4px 8px;border-radius:20px;font-size:12px}
+.note{background:#fff7e7;border:1px solid #d8b66d;color:#65461c;padding:12px 15px;border-radius:10px;margin:14px 0}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo" style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px" onerror="this.style.display='none'">
+  <div>
+    <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
+    <p>ପଞ୍ଚମ ବାର୍ଷିକ • ଗୁଣପୁର, ଓଡ଼ିଶା</p>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="membership.html">Membership</a>
+  <a href="receipts.html">Receipts</a>
+  <a href="donations.html">Donations</a>
+  <a href="kirtan.html">Kirtan Mandali</a>
+  <a href="notice.html">Notice</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="committee.html">Committee</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="kharcha.html">Kharcha</a>
+</nav>
+
+<div class="notice-scroll">
+  <span>ଗୁଜବରେ ବିଶ୍ୱାସ କରନ୍ତୁ ନାହିଁ। ଗୁଜବ ପ୍ରଚାର କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପ୍ରମାଣ ମାଗନ୍ତୁ। ସତ୍ୟକୁ ଜାଣନ୍ତୁ, ଦାୟିତ୍ୱବାନ ହୁଅନ୍ତୁ।</span>
+</div>
+
+<main class="receipt-main">
+  <div class="page-title">
+    <h2>🧾 ସାଧାରଣ ରସିଦ ବହି ତାଲିକା</h2>
+    <p>Normal Receipt Books • NBook1–4, OldNBook3 ଓ NewNBook1</p>
+  </div>
+
+  <div class="note">
+    ସଦସ୍ୟ ଓ ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। ଫୋନ୍ ନମ୍ବର ଓ ଠିକଣା ପ୍ରକାଶ କରାଯାଇନାହିଁ। ₹୩,୦୦୦ କିମ୍ବା ତାଠାରୁ ଅଧିକ ରାଶିକୁ Membership ଭାବେ ଚିହ୍ନିତ କରାଯାଇଛି।
+  </div>
+
+  <div class="stats">
+    <div class="stat">ମୋଟ ରସିଦ<strong id="count">—</strong></div>
+    <div class="stat">ମୋଟ ରାଶି<strong id="sum">—</strong></div>
+    <div class="stat">Data Status<strong>Static Data</strong></div>
+  </div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="ନାମ କିମ୍ବା Receipt No. ଖୋଜନ୍ତୁ">
+
+    <select id="book">
+      <option value="all">ସମସ୍ତ ରସିଦ ବହି</option>
+      <option value="NBook1">NBook1 (1–100)</option>
+      <option value="NBook2">NBook2 (101–200)</option>
+      <option value="NBook3">NBook3 (201–300)</option>
+      <option value="NBook4">NBook4 (301–400)</option>
+      <option value="OldNBook3">OldNBook3 (201–218)</option>
+      <option value="NewNBook1">NewNBook1 (1–13)</option>
+    </select>
+
+    <select id="status">
+      <option value="all">ସମସ୍ତ Status</option>
+      <option value="Membership">Membership</option>
+      <option value="Pending">Pending</option>
+      <option value="Other">ଅନ୍ୟାନ୍ୟ</option>
+    </select>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Receipt No.</th>
+          <th>ନାମ</th>
+          <th>ରାଶି (₹)</th>
+          <th>Status</th>
+          <th>Book</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <p class="muted" id="resultInfo"></p>
+</main>
+
+<footer>
+  <strong>🙏 ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଚରଣରେ ସମର୍ପିତ।</strong>
+  <div class="dev">Designed &amp; Developed by Rabi Narayan Panda</div>
+</footer>
+
+<script>
+const rawData = `
+1|* * Enterprises|2000|—|NBook1
+2|* Sridhar|1000|—|NBook1
+3|* Senapati|1000|—|NBook1
+4|* Tyre|500|—|NBook1
+5|* * * Store|500|—|NBook1
+6|* Exide|500|—|NBook1
+7|*|1000|—|NBook1
+8|* Panigrahi|1000|—|NBook1
+9|* center|1000|pending|NBook1
+10|* * Hardware|1101|—|NBook1
+11|* Sahu|300|—|NBook1
+12|* Rao|1000|—|NBook1
+13|* Rao|500|—|NBook1
+14|* Panda|500|—|NBook1
+15|* Patnaik|200|—|NBook1
+16|* Panda|500|—|NBook1
+17|* Panigrahi|500|—|NBook1
+18|* * Dora|500|—|NBook1
+19|* Sabar|300|—|NBook1
+20|* * Padhi|300|—|NBook1
+21|*|300|—|NBook1
+22|* Sabat|200|—|NBook1
+23|* Padhi|300|—|NBook1
+24|—|50|—|NBook1
+25|* Padhi|300|—|NBook1
+26|* Mohanty|1000|—|NBook1
+27|* Patra|100|—|NBook1
+28|* * Jena|100|—|NBook1
+29|* Patra|100|—|NBook1
+30|* Das|100|—|NBook1
+31|* * Dhibara|500|—|NBook1
+32|* Panda|500|—|NBook1
+33|* Nayak|50|—|NBook1
+34|* Tripathi|500|—|NBook1
+35|*|200|—|NBook1
+36|* Patra|100|—|NBook1
+37|* Lingam|501|—|NBook1
+38|* Mishra|1000|—|NBook1
+39|—|200|—|NBook1
+40|*|500|—|NBook1
+41|* Panda|1000|—|NBook1
+42|* Mohanty|500|—|NBook1
+43|* Bhaina|500|—|NBook1
+44|*|501|—|NBook1
+45|* patra|200|—|NBook1
+46|* Rauta|500|—|NBook1
+47|* Gauda|2000|—|NBook1
+48|* Sabar|1500|—|NBook1
+49|* Sahu|500|—|NBook1
+50|* Senapati|500|—|NBook1
+51|* Market|450|—|NBook1
+52|* Market|550|—|NBook1
+53|* * Point|1000|—|NBook1
+54|* Biswal|1000|—|NBook1
+55|* Biswal|1000|—|NBook1
+56|*|2000|—|NBook1
+57|* Pradhan|500|—|NBook1
+58|* Padhi|500|—|NBook1
+59|*|100|—|NBook1
+60|* Gauda|500|—|NBook1
+61|* Raju|100|—|NBook1
+62|* Nayak|200|—|NBook1
+63|* Patra|500|—|NBook1
+64|*|200|—|NBook1
+65|* Raju|100|—|NBook1
+66|* Pradhan|1000|—|NBook1
+67|* Nimala|1000|Pending|NBook1
+68|* Panigrahi|100|—|NBook1
+69|* Panigrahi|200|—|NBook1
+70|* sabar|100|—|NBook1
+71|* Gauda|200|—|NBook1
+72|* Sabar|500|—|NBook1
+73|* * Store|1000|—|NBook1
+74|* Patra|200|—|NBook1
+75|* Bauri|800|—|NBook1
+76|* Gauda|1000|—|NBook1
+77|* * Dora|2000|—|NBook1
+78|* * Palo|1000|—|NBook1
+79|* * Gauda|1000|—|NBook1
+80|* Gomango|2000|—|NBook1
+81|* Gomango|500|—|NBook1
+82|* Maharana|2000|—|NBook1
+83|* * Hotel|1500|—|NBook1
+84|* Das|1000|—|NBook1
+85|* Chaudhury|1000|—|NBook1
+86|* Das|1000|—|NBook1
+87|* * Patra|3000|Membership|NBook1
+88|* * Nayak|3000|Membership|NBook1
+89|* Guru|1000|—|NBook1
+90|* Panda|500|—|NBook1
+91|* Mohanty|500|—|NBook1
+92|* Jagannath|200|—|NBook1
+93|* Bisoi|3000|Membership|NBook1
+94|* Palo|4000|Membership|NBook1
+95|* Baikuntha|3000|Membership|NBook1
+96|* Mama|3000|Membership|NBook1
+101|* Rao|500|—|NBook2
+102|* * Union|10000|—|NBook2
+103|* Sahu|3000|—|NBook2
+104|* Patra|500|—|NBook2
+105|* Jaswanth|200|—|NBook2
+106|* Panda|1001|—|NBook2
+107|* Behera|500|—|NBook2
+108|* Sahu|300|—|NBook2
+109|* Ashish|500|—|NBook2
+110|* Padhy|501|—|NBook2
+111|* * Kumar|500|—|NBook2
+112|* Principal|502|—|NBook2
+113|* * Rao|2001|—|NBook2
+114|* * Patro|101|—|NBook2
+115|* Prasad|500|—|NBook2
+116|* * Behera|100|—|NBook2
+117|* * Rath|101|—|NBook2
+118|* Panda|500|—|NBook2
+119|*|100|—|NBook2
+120|* Rao|500|—|NBook2
+121|* * Panda|500|—|NBook2
+122|* * Patro|500|—|NBook2
+123|* * Padhy|500|—|NBook2
+124|* Sabar|500|—|NBook2
+125|* Panda|1001|—|NBook2
+126|* Panda|1000|—|NBook2
+127|* * Kadambalu|500|—|NBook2
+128|*|500|—|NBook2
+129|* * Rao|502|—|NBook2
+130|* * Gantayat|500|—|NBook2
+131|* Dash|500|—|NBook2
+132|*|500|—|NBook2
+133|* Sahu|500|—|NBook2
+134|* Behera|500|—|NBook2
+135|* Rao|500|—|NBook2
+136|* Sabar|500|—|NBook2
+137|* Mahapatra|200|—|NBook2
+138|* Kumar|500|—|NBook2
+139|* Sahu|200|—|NBook2
+140|* Panigrahi|200|—|NBook2
+141|* Padhy|300|—|NBook2
+142|*|501|—|NBook2
+143|*|500|—|NBook2
+144|*|500|—|NBook2
+145|*|100|—|NBook2
+146|* Limma|200|—|NBook2
+147|*|100|—|NBook2
+148|* Mandal|500|—|NBook2
+149|* * * Behera|200|—|NBook2
+150|* * * Behera|500|—|NBook2
+151|* * Patro|200|—|NBook2
+152|* Choudhri|201|—|NBook2
+153|* Basu|100|—|NBook2
+154|* * Nimalpuri|500|—|NBook2
+155|* * Sahu|500|—|NBook2
+156|*|500|—|NBook2
+157|* * Patnaik|1001|—|NBook2
+158|* * Panda|200|—|NBook2
+159|*|100|—|NBook2
+160|*|200|—|NBook2
+161|* Patro|100|—|NBook2
+162|* Patro|100|—|NBook2
+163|*|101|—|NBook2
+164|*|200|—|NBook2
+165|*|200|—|NBook2
+166|* Tripathy|100|—|NBook2
+167|*|100|—|NBook2
+168|* Rao|100|—|NBook2
+169|*|101|—|NBook2
+170|* Gomango|100|—|NBook2
+171|* Parvati|101|—|NBook2
+172|* Sabar|210|—|NBook2
+173|*|200|—|NBook2
+174|*|500|—|NBook2
+175|* Padhi|201|—|NBook2
+176|*|50|—|NBook2
+177|* Nagabansa|500|—|NBook2
+178|* Rao|200|—|NBook2
+179|* Sabar|500|—|NBook2
+180|* Dora|1100|—|NBook2
+181|* Krushna|50|—|NBook2
+182|* * Mohankuda|100|—|NBook2
+183|*|300|—|NBook2
+184|* Biradalai|500|—|NBook2
+185|* * Mishra|505|—|NBook2
+186|* * Sahu|200|—|NBook2
+187|* Nimalpuri|200|—|NBook2
+188|* Parichha|200|—|NBook2
+189|* Sabar|300|—|NBook2
+190|* Rath|200|Hundi SKRath|NBook2
+191|* Tripathi|501|—|NBook2
+192|* Satpathy|200|Hundi SKRath|NBook2
+193|* Senapati|500|Hundi SKRath|NBook2
+194|*|200|—|NBook2
+195|*|101|—|NBook2
+196|* * Padhi|200|—|NBook2
+197|* Panigrahi|200|—|NBook2
+198|* Behera|500|—|NBook2
+199|* Sahu|100|—|NBook2
+200|* Sabar|300|—|NBook2
+201|* Sabar|200|—|NBook3
+202|* Sabar|200|—|NBook3
+203|* Sabar|200|—|NBook3
+204|* Sabar|100|—|NBook3
+205|* Sabar|200|—|NBook3
+206|*|100|—|NBook3
+207|* Sabar|200|—|NBook3
+208|* Sabar|50|—|NBook3
+209|* Sabar|100|—|NBook3
+210|*|100|—|NBook3
+211|* Rao|100|—|NBook3
+212|* Sabar|50|—|NBook3
+213|* Sabar|50|—|NBook3
+214|* Sabar|100|—|NBook3
+215|* Sabar|100|—|NBook3
+216|* Sabar|500|—|NBook3
+217|* Sabar|50|—|NBook3
+218|* Sabar|100|—|NBook3
+219|* Sabar|150|—|NBook3
+220|* Sundi|100|—|NBook3
+221|* Sabar|100|—|NBook3
+222|* Sabar|100|—|NBook3
+223|*|100|—|NBook3
+224|* Sabar|50|—|NBook3
+225|*|100|—|NBook3
+226|* Sabar|50|—|NBook3
+227|* SSabar|50|—|NBook3
+228|* Sabar|50|—|NBook3
+229|* Sabar|101|—|NBook3
+230|* Sabar|50|—|NBook3
+231|*|100|—|NBook3
+232|* Sabar|200|—|NBook3
+233|* Sabar|50|—|NBook3
+234|* Sabar|50|—|NBook3
+235|*|50|—|NBook3
+236|* Sabar|50|—|NBook3
+237|* Sabar|100|—|NBook3
+238|* Sabar|100|—|NBook3
+239|*|100|—|NBook3
+240|* Gouda|100|—|NBook3
+241|*|50|—|NBook3
+242|* Gouda|100|—|NBook3
+243|* Sabar|100|—|NBook3
+244|*|100|—|NBook3
+245|*|100|—|NBook3
+246|*|100|—|NBook3
+247|*|50|—|NBook3
+248|* Sabar|200|—|NBook3
+249|*|50|—|NBook3
+250|*|100|—|NBook3
+251|*|100|—|NBook3
+252|*|50|—|NBook3
+253|*|50|—|NBook3
+254|*|100|—|NBook3
+255|*|50|—|NBook3
+256|* Sabar|50|—|NBook3
+257|*|100|—|NBook3
+258|*|100|—|NBook3
+259|* Barika|500|—|NBook3
+260|* Patra|1000|—|NBook3
+261|* Achajya|500|—|NBook3
+262|* * Grama|500|—|NBook3
+263|* Satpathy|300|—|NBook3
+264|* Kaibarta|100|—|NBook3
+265|* * Bhuyan|200|—|NBook3
+266|* Ranguli|500|—|NBook3
+267|* Raghu|500|—|NBook3
+268|* * Padhi|500|—|NBook3
+269|*|501|—|NBook3
+270|* Majhi|200|—|NBook3
+271|* * Nayak|500|—|NBook3
+272|* Padhi|1000|—|NBook3
+273|* * Dash|500|—|NBook3
+274|* * Rao|500|—|NBook3
+275|* * Sabar|500|—|NBook3
+276|* * * Sweets|2001|—|NBook3
+277|*|1000|—|NBook3
+278|* * Gouda|1000|—|NBook3
+279|* Panigrahi|200|—|NBook3
+280|* Panda|200|—|NBook3
+281|* Srinu|500|—|NBook3
+282|* Panda|200|—|NBook3
+283|* Biradalai|501|—|NBook3
+284|* * Rao|200|—|NBook3
+285|* * Rao|200|—|NBook3
+286|* * Krishna|500|—|NBook3
+287|*|200|—|NBook3
+288|* Mishra|550|—|NBook3
+289|* Vanes|200|—|NBook3
+290|* * Sahukar|501|—|NBook3
+291|* Raghunath|200|—|NBook3
+292|* Krishna|200|—|NBook3
+293|* * Rao|500|—|NBook3
+294|* Tailor|101|—|NBook3
+295|* Bindu|200|—|NBook3
+296|* * Rao|101|—|NBook3
+297|*|501|—|NBook3
+298|* Guruji|501|—|NBook3
+299|* Rath|300|—|NBook3
+300|*|500|—|NBook3
+301|* Parichha|100|—|NBook4
+302|* Samal|500|—|NBook4
+303|* Biradalai|1000|—|NBook4
+304|* Mohanty|100|—|NBook4
+305|* * Hota|500|—|NBook4
+306|* Rath|200|—|NBook4
+307|* Bisoi|500|—|NBook4
+308|* Dalapati|500|—|NBook4
+309|* Gouda|200|—|NBook4
+310|* Patra|100|—|NBook4
+311|* Gouda|100|—|NBook4
+312|* Gouda|100|—|NBook4
+313|* Nayak|100|—|NBook4
+314|* Parichha|100|—|NBook4
+315|* biradalei|100|—|NBook4
+316|* Behera|500|—|NBook4
+317|* Dandasena|100|—|NBook4
+318|* Biradalai|90|—|NBook4
+319|* Biradalai|300|—|NBook4
+320|* Parichha|300|—|NBook4
+321|* Nayak|200|—|NBook4
+322|* Parichha|200|—|NBook4
+323|* Jena|200|—|NBook4
+324|* Biradalai|500|—|NBook4
+325|* Dalai|100|—|NBook4
+326|* Sir|202|—|NBook4
+327|* Dandasena|200|—|NBook4
+328|* * Rao|200|—|NBook4
+329|* Sabar|500|—|NBook4
+330|* Bhuyan|200|—|NBook4
+331|* Nimalpuri|501|—|NBook4
+332|* Sahu|200|—|NBook4
+333|* Pradhan|100|—|NBook4
+334|* Pradhan|200|—|NBook4
+335|* * Paika|1012|—|NBook4
+336|* Bauri|200|—|NBook4
+337|* Biso|500|—|NBook4
+338|* Sabar|100|—|NBook4
+339|* Padhi|1000|—|NBook4
+340|* Sabar|100|—|NBook4
+341|* Sabar|500|—|NBook4
+342|* Sabar|100|—|NBook4
+343|* Sabar|500|—|NBook4
+344|* Sabar|200|—|NBook4
+345|* Sabar|100|—|NBook4
+346|* Sabar|200|—|NBook4
+347|* Sabar|100|—|NBook4
+348|* Sabar|100|—|NBook4
+349|* Sabar|100|—|NBook4
+350|* Sabr|100|—|NBook4
+351|* Sabar|500|—|NBook4
+352|* Sabar|200|—|NBook4
+353|* Sabar|100|—|NBook4
+354|* Sabar|100|—|NBook4
+355|* Biradalai|300|—|NBook4
+356|* Sabar|100|—|NBook4
+357|* Sabar|100|—|NBook4
+358|* Sabar|200|—|NBook4
+359|* Sabar|100|—|NBook4
+360|* Sabar|100|—|NBook4
+361|* Sabar|500|—|NBook4
+362|* Sabar|100|—|NBook4
+363|* Sabar|100|—|NBook4
+364|* Mishra|200|—|NBook4
+365|* * Dhala|500|—|NBook4
+366|* Sabar|100|—|NBook4
+367|* Sabar|1000|—|NBook4
+368|* Sabar|500|—|NBook4
+369|* Madana|100|—|NBook4
+370|* * Patra|500|—|NBook4
+371|* Dash|1000|—|NBook4
+372|* * Sahukar|300|—|NBook4
+373|* Padhy|500|—|NBook4
+374|* Acharjya|551|—|NBook4
+375|*|500|—|NBook4
+376|* * Panda|500|—|NBook4
+377|* Rath|500|—|NBook4
+378|*|200|—|NBook4
+379|* Patro|1000|—|NBook4
+380|*|510|—|NBook4
+381|* * Mishra|500|—|NBook4
+382|* * Sahu|500|—|NBook4
+383|* * Rao|500|—|NBook4
+384|* Sahu|500|—|NBook4
+385|* Padhi|100|—|NBook4
+386|* * Sahu|1000|—|NBook4
+387|* * Rao|500|—|NBook4
+388|* Mishra|500|—|NBook4
+389|*|100|—|NBook4
+390|*|500|—|NBook4
+391|* Sabar|500|—|NBook4
+392|* Panda|1000|—|NBook4
+393|* Bhuyan|200|—|NBook4
+394|* Sabar|500|—|NBook4
+395|* Kumar|200|—|NBook4
+396|*|500|—|NBook4
+397|* Rao|200|—|NBook4
+398|*|500|—|NBook4
+399|* Jaypal|500|—|NBook4
+400|*|200|—|NBook4
+201|* * Rao|500|—|OldNBook3
+202|* Satpathi|500|—|OldNBook3
+203|* Gouda|350|—|OldNBook3
+204|* Dora|200|—|OldNBook3
+205|* Bhukta|201|—|OldNBook3
+206|* Sabar|200|—|OldNBook3
+207|* Sabar|500|—|OldNBook3
+208|* Mahapatra|1100|—|OldNBook3
+209|* Nayak|500|—|OldNBook3
+210|* Dergam|300|—|OldNBook3
+211|* Rani|500|—|OldNBook3
+212|* Bauri|200|—|OldNBook3
+213|* Dash|700|—|OldNBook3
+214|* Sahu|501|—|OldNBook3
+215|* Panda|301|—|OldNBook3
+216|* Panigrahi|1000|—|OldNBook3
+217|* Gundanama|300|—|OldNBook3
+218|* Bauri|500|—|OldNBook3
+1|* Subudhi|5000|—|NewNBook1
+2|* * Shop|3000|—|NewNBook1
+3|* Subudhi|3000|—|NewNBook1
+4|* * Kumar|3000|—|NewNBook1
+5|* Panigrahy|500|—|NewNBook1
+6|* Panigrahi|3000|—|NewNBook1
+7|*|10000|—|NewNBook1
+8|* Sabar|500|—|NewNBook1
+9|* Rao|5000|—|NewNBook1
+10|* Misshra|3000|—|NewNBook1
+11|*|60000|—|NewNBook1
+12|* Gunupur|0|—|NewNBook1
+13|* * Gallery|0|—|NewNBook1
+`;
+
+const receipts=rawData.trim().split('\n').map(line=>{
+  const [receipt,name,amount,status,book]=line.split('|');
+  return {receipt,name,amount:Number(amount),status,book};
+});
+
+const odiaDigits='୦୧୨୩୪୫୬୭୮୯';
+
+function odiaNumber(n){
+  return String(n).replace(/\d/g,d=>odiaDigits[Number(d)]);
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function getStatus(r){
+  if(Number(r.amount)>=3000) return 'Membership';
+  if(r.status.toLowerCase().includes('pending')) return 'Pending';
+  return r.status==='—'?'—':r.status;
+}
+
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const b=document.getElementById('book').value;
+  const s=document.getElementById('status').value;
+
+  const filtered=receipts.filter(r=>{
+    const st=getStatus(r);
+    const statusMatch=s==='all'||
+      (s==='Other'&&st!=='Membership'&&st!=='Pending')||
+      st===s;
+
+    return (b==='all'||r.book===b)&&statusMatch&&
+      (!q||r.name.toLowerCase().includes(q)||r.receipt.toLowerCase().includes(q));
+  });
+
+  document.getElementById('rows').innerHTML=filtered.length
+    ?filtered.map(r=>{
+      const st=getStatus(r);
+      return `<tr>
+        <td>${esc(odiaNumber(r.receipt))}</td>
+        <td>${esc(r.name)}</td>
+        <td>₹${Number(r.amount).toLocaleString('en-IN')}</td>
+        <td><span class="status-pill">${esc(st)}</span></td>
+        <td>${esc(r.book)}</td>
+      </tr>`;
+    }).join('')
+    :'<tr><td colspan="5" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
+
+  document.getElementById('count').textContent=odiaNumber(filtered.length);
+  document.getElementById('sum').textContent='₹'+
+    filtered.reduce((a,r)=>a+Number(r.amount||0),0).toLocaleString('en-IN');
+  document.getElementById('resultInfo').textContent=
+    `${odiaNumber(filtered.length)}ଟି ରସିଦ ଦେଖାଯାଉଛି।`;
+}
+
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('book').addEventListener('change',render);
+document.getElementById('status').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
