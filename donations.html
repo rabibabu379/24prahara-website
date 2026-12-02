@@ -8,30 +8,100 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-.donation-main{max-width:1100px;margin:24px auto;padding:0 14px}
-.page-title{background:#f5ead4;border:1px solid #d6b46c;border-radius:12px;padding:16px 18px;margin:0 0 18px;color:#741827}
-.panel{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:18px;margin-bottom:18px}
-.panel h2{color:#651b24;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.stat{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:15px}
-.stat strong{display:block;font-size:24px;color:#651b24;margin-top:5px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.controls input,.controls select{padding:11px 12px;border:1px solid #c9a67c;border-radius:8px;font:inherit;flex:1;min-width:180px;background:#fff}
-.btn{background:#651b24;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer}
-.tablewrap{overflow:auto;background:#fff;border:1px solid #e4c9a4;border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:700px}
-th,td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left}
-th{background:#651b24;color:#fff;position:sticky;top:0}
-tr:nth-child(even){background:#fffaf4}
-.status{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;background:#f4e5d1;color:#651b24}
-.live{background:#e2f6e8;color:#176b35}
-.error{background:#ffe6e6;color:#a40000}
-.note{background:#fff7e7;border:1px solid #d8b66d;color:#65461c;padding:12px 15px;border-radius:10px;margin:14px 0}
+.donation-main{
+  max-width:1100px;
+  margin:24px auto;
+  padding:0 14px;
+}
+.page-title{
+  background:#f5ead4;
+  border:1px solid #d6b46c;
+  border-radius:12px;
+  padding:16px 18px;
+  margin:0 0 18px;
+  color:#741827;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+.stat{
+  background:#fff;
+  border:1px solid #e7cda8;
+  border-radius:13px;
+  padding:16px;
+}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#651b24;
+  margin-top:5px;
+}
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:16px 0;
+}
+.controls input,
+.controls select{
+  padding:11px 12px;
+  border:1px solid #c9a67c;
+  border-radius:8px;
+  font:inherit;
+  flex:1;
+  min-width:180px;
+  background:#fff;
+}
+.btn{
+  background:#651b24;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 18px;
+  font:inherit;
+  cursor:pointer;
+}
+.tablewrap{
+  overflow:auto;
+  background:#fff;
+  border:1px solid #e4c9a4;
+  border-radius:12px;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:700px;
+}
+th,td{
+  padding:11px 12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+th{
+  background:#651b24;
+  color:#fff;
+  position:sticky;
+  top:0;
+}
+tr:nth-child(even){
+  background:#fffaf4;
+}
+.note{
+  background:#fff7e7;
+  border:1px solid #d8b66d;
+  color:#65461c;
+  padding:12px 15px;
+  border-radius:10px;
+  margin:14px 0;
+}
 .muted{color:#75656a}
 @media(max-width:650px){
- .stats{grid-template-columns:1fr 1fr}
- .stat strong{font-size:20px}
- .donation-main{padding:0 10px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat strong{font-size:21px}
+  .donation-main{padding:0 10px}
 }
 </style>
 </head>
@@ -40,9 +110,10 @@ tr:nth-child(even){background:#fffaf4}
 
 <!-- HEADER -->
 <header>
-  <img src="logo.png" alt="Logo"
-  style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px"
-  onerror="this.style.display='none'">
+  <img src="logo.png"
+       alt="Logo"
+       style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px"
+       onerror="this.style.display='none'">
   <div>
     <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
     <p>ପଞ୍ଚମ ବାର୍ଷିକ • ଗୁଣପୁର, ଓଡ଼ିଶା</p>
@@ -72,7 +143,7 @@ tr:nth-child(even){background:#fffaf4}
 <main class="donation-main">
 
   <div class="page-title">
-    <h2>🙏 ଦାନ ବିବରଣୀ</h2>
+    <h2>🙏 ଅର୍ପଣ ଓ ଦାନ ବିବରଣୀ</h2>
     <p>ନଗଦ ଓ ସାମଗ୍ରୀ ଦାନର ବିବରଣୀ</p>
   </div>
 
@@ -80,63 +151,59 @@ tr:nth-child(even){background:#fffaf4}
     ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ରକ୍ଷା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। କେବଳ ଶେଷ ନାମ ପ୍ରଦର୍ଶିତ ହେବ।
   </div>
 
-  <section class="panel">
-
-    <div>
-      <span id="status" class="status">Data Loading…</span>
+  <div class="stats">
+    <div class="stat">
+      ମୋଟ ଦାନ ରେକର୍ଡ
+      <strong id="totalCount">୦</strong>
     </div>
-
-    <div class="stats">
-      <div class="stat">
-        ମୋଟ ରେକର୍ଡ
-        <strong id="totalCount">—</strong>
-      </div>
-
-      <div class="stat">
-        ଦେଖାଯାଉଥିବା ରେକର୍ଡ
-        <strong id="visibleCount">—</strong>
-      </div>
+    <div class="stat">
+      ଦେଖାଯାଉଥିବା ରେକର୍ଡ
+      <strong id="visibleCount">୦</strong>
     </div>
+  </div>
 
-    <div class="controls">
-      <input id="search" type="search"
+  <!-- SEARCH AND FILTER -->
+  <div class="controls">
+
+    <input
+      id="search"
+      type="search"
       placeholder="ଦାତାଙ୍କ ନାମ / ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ">
 
-      <select id="type">
-        <option value="">ସମସ୍ତ ଦାନ</option>
-        <option value="cash">ନଗଦ ଦାନ</option>
-        <option value="item">ସାମଗ୍ରୀ ଦାନ</option>
-      </select>
+    <select id="type">
+      <option value="all">ସମସ୍ତ ଦାନ</option>
+      <option value="Rice">Rice</option>
+      <option value="Dal">Dal</option>
+      <option value="Other Materials">Other Materials</option>
+    </select>
 
-      <button class="btn" id="refresh">↻ Refresh</button>
-    </div>
+    <button class="btn" id="reset">
+      ↻ Reset
+    </button>
 
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr>
-            <th>କ୍ରମିକ</th>
-            <th>ଦାତାଙ୍କ ନାମ</th>
-            <th>ଦାନ ପ୍ରକାର</th>
-            <th>ସାମଗ୍ରୀ</th>
-            <th>ପରିମାଣ</th>
-            <th>ରାଶି (₹)</th>
-          </tr>
-        </thead>
+  </div>
 
-        <tbody id="rows">
-          <tr>
-            <td colspan="6" style="text-align:center">
-              Data loading…
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <!-- DONATION TABLE -->
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>କ୍ରମିକ</th>
+          <th>ଦାତାଙ୍କ ନାମ</th>
+          <th>ଦାନ ପ୍ରକାର</th>
+          <th>ସାମଗ୍ରୀ</th>
+          <th>ପରିମାଣ</th>
+          <th>Unit</th>
+          <th>ରାଶି (₹)</th>
+        </tr>
+      </thead>
 
-    <p class="muted" id="count"></p>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
 
-  </section>
+  <p class="muted" id="resultInfo"></p>
+
 </main>
 
 <!-- FOOTER -->
@@ -146,180 +213,163 @@ tr:nth-child(even){background:#fffaf4}
 </footer>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbxJHFvJ7uQCo1tmON660ITNqkR8b7drviS2Is7I7IyhxKvO_n9JfnivO_UtT33lGtnv/exec';
 
-let all=[];
+/* DONATION DATA FROM EXCEL SPREADSHEET
+   Sheet Name: Donations
+   Total Records: 38
+   Donor Names: Masked
+*/
 
-const statusEl=document.getElementById('status');
+const donations = [
 
-function val(x){
-  return x==null?'':String(x);
+{serial:1,name:"* ଶେଖର",type:"Rice",item:"",quantity:"10 Pkt",unit:"250 KG",amount:""},
+{serial:2,name:"* ପାଣିଗ୍ରାହୀ",type:"Rice",item:"",quantity:"10 Pkt",unit:"250 KG",amount:""},
+{serial:3,name:"* ପଣ୍ଡିତ",type:"Rice",item:"",quantity:"8 Pkt",unit:"200 KG",amount:""},
+{serial:4,name:"* * ରାଓ",type:"Rice",item:"",quantity:"8 Pkt",unit:"200 KG",amount:""},
+{serial:5,name:"* Rao",type:"Rice",item:"",quantity:"5 Pkt",unit:"125.0",amount:""},
+{serial:6,name:"*",type:"Rice",item:"",quantity:"12pkt",unit:"300.0",amount:""},
+{serial:7,name:"*",type:"Rice",item:"",quantity:"2pkt",unit:"50.0",amount:""},
+{serial:8,name:"* * Jaltar",type:"Rice",item:"",quantity:"4pkt",unit:"100.0",amount:""},
+{serial:9,name:"* Nayak",type:"Rice",item:"",quantity:"2pkt",unit:"50.0",amount:""},
+{serial:10,name:"* Nayak",type:"Rice",item:"",quantity:"1pkt",unit:"25.0",amount:""},
+
+{serial:11,name:"* Behera",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:12,name:"*",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:13,name:"*",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:14,name:"* Dora",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:15,name:"* Nayak",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:16,name:"* patra",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:17,name:"* Patra",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+
+{serial:18,name:"* Panigrahi",type:"Rice",item:"",quantity:"1Pkt",unit:"25.0",amount:""},
+{serial:19,name:"* Pandit",type:"Other Materials",item:"",quantity:"",unit:"",amount:""},
+{serial:20,name:"* Pradhan",type:"Other Materials",item:"Boitalu",quantity:"1 Pc",unit:"",amount:""},
+
+{serial:21,name:"* * * * Nati",type:"Rice",item:"",quantity:"1 Pkt",unit:"25 KG",amount:""},
+{serial:22,name:"* * * * Nati",type:"Dal",item:"",quantity:"",unit:"10 KG",amount:""},
+{serial:23,name:"*",type:"Rice",item:"",quantity:"1 Pkt",unit:"25 KG",amount:""},
+
+{serial:24,name:"* Panda",type:"Other Materials",item:"Boitalu",quantity:"",unit:"7 KG",amount:""},
+{serial:25,name:"* Panda",type:"Other Materials",item:"Saru",quantity:"",unit:"4 KG",amount:""},
+{serial:26,name:"* Panda",type:"Other Materials",item:"Nuno",quantity:"5 Pkt",unit:"5 KG",amount:""},
+{serial:27,name:"* Panda",type:"Other Materials",item:"Khambaalu",quantity:"",unit:"27 KG",amount:""},
+{serial:28,name:"* Rath",type:"Other Materials",item:"Alu Basta",quantity:"1 Basta",unit:"",amount:""},
+
+{serial:29,name:"* * Sahukar",type:"Rice",item:"",quantity:"1Pkt",unit:"30 KG",amount:""},
+{serial:30,name:"* * Sahukar",type:"Dal",item:"",quantity:"",unit:"2 KG",amount:""},
+{serial:31,name:"* Naga",type:"Rice",item:"",quantity:"5PKT",unit:"",amount:""},
+{serial:32,name:"* Padhi",type:"Rice",item:"",quantity:"",unit:"20KG",amount:""},
+
+{serial:33,name:"* * Contractor",type:"Rice",item:"Rice",quantity:"2PKT",unit:"50KG",amount:""},
+{serial:34,name:"* Sabar",type:"Rice",item:"Rice",quantity:"1PKT",unit:"25KG",amount:""},
+{serial:35,name:"* Girish",type:"Rice",item:"Rice",quantity:"1PKT",unit:"25KG",amount:""},
+{serial:36,name:"* Dash",type:"Rice",item:"Rice",quantity:"1PKT",unit:"25KG",amount:""},
+
+{serial:37,name:"* Dash",type:"Other Materials",item:"Khali",quantity:"1PKT",unit:"",amount:""},
+{serial:38,name:"* Union",type:"Other Materials",item:"Ghia",quantity:"1PKT",unit:"1KG",amount:""}
+
+];
+
+const odiaDigits="୦୧୨୩୪୫୬୭୮୯";
+
+function odiaNumber(number){
+  return String(number).replace(
+    /\d/g,
+    d=>odiaDigits[Number(d)]
+  );
 }
 
-function escapeHTML(s){
-  return String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
-}
-
-/* PUBLIC NAME MASKING */
-function maskName(name){
-
-  const parts=String(name||'')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-
-  if(parts.length===0){
-    return '—';
-  }
-
-  if(parts.length===1){
-    return '*';
-  }
-
-  const surname=parts[parts.length-1];
-
-  const maskedParts=parts
-    .slice(0,-1)
-    .map(()=>'*****');
-
-  maskedParts.push(surname);
-
-  return maskedParts.join(' ');
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
 }
 
 function render(){
 
-  const q=document.getElementById('search')
+  const search=document
+    .getElementById("search")
     .value.trim().toLowerCase();
 
-  const t=document.getElementById('type').value;
+  const type=document
+    .getElementById("type")
+    .value;
 
-  const list=all.filter(d=>{
+  const filtered=donations.filter(d=>{
 
-    const originalName=val(d.donorName||d.name);
-    const item=val(d.itemName);
-    const typ=val(d.donationType).toLowerCase();
+    const name=d.name.toLowerCase();
+    const item=d.item.toLowerCase();
+    const category=d.type.toLowerCase();
 
-    const cash=typ.includes('cash') ||
-      typ.includes('ନଗଦ') ||
-      (!item && d.amount);
+    const searchMatch=
+      !search ||
+      name.includes(search) ||
+      item.includes(search) ||
+      category.includes(search) ||
+      String(d.serial).includes(search);
 
-    const isItem=!!item ||
-      typ.includes('item') ||
-      typ.includes('ସାମଗ୍ରୀ');
+    const typeMatch=
+      type==="all" ||
+      d.type===type;
 
-    const searchMatch=!q ||
-      originalName.toLowerCase().includes(q) ||
-      item.toLowerCase().includes(q) ||
-      typ.includes(q);
-
-    const typeMatch=!t ||
-      (t==='cash'&&cash) ||
-      (t==='item'&&isItem);
-
-    return searchMatch&&typeMatch;
+    return searchMatch && typeMatch;
   });
 
-  document.getElementById('rows').innerHTML=list.length
-    ?list.map((d,i)=>{
+  document.getElementById("rows").innerHTML=
+    filtered.length
+    ? filtered.map(d=>`
 
-      const donor=maskName(d.donorName||d.name);
-
-      return `<tr>
-        <td>${escapeHTML(d.serial||i+1)}</td>
-        <td>${escapeHTML(donor)}</td>
-        <td>${escapeHTML(d.donationType)}</td>
-        <td>${escapeHTML(d.itemName)}</td>
-        <td>${escapeHTML(
-          [val(d.quantity),val(d.unit)]
-          .filter(Boolean).join(' ')
-        )}</td>
+      <tr>
+        <td>${escapeHTML(odiaNumber(d.serial))}</td>
+        <td>${escapeHTML(d.name)}</td>
+        <td>${escapeHTML(d.type)}</td>
+        <td>${escapeHTML(d.item||"—")}</td>
+        <td>${escapeHTML(d.quantity||"—")}</td>
+        <td>${escapeHTML(d.unit||"—")}</td>
         <td>${d.amount
-          ?'₹'+Number(d.amount).toLocaleString('en-IN')
-          :''}</td>
-      </tr>`;
+          ? "₹"+Number(d.amount).toLocaleString("en-IN")
+          : "—"}
+        </td>
+      </tr>
 
-    }).join('')
-    :'<tr><td colspan="6" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
+    `).join("")
+    : `
+      <tr>
+        <td colspan="7" style="text-align:center;padding:22px">
+          କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ
+        </td>
+      </tr>
+    `;
 
-  document.getElementById('totalCount').textContent=all.length;
+  document.getElementById("totalCount").textContent=
+    odiaNumber(donations.length);
 
-  document.getElementById('visibleCount').textContent=list.length;
+  document.getElementById("visibleCount").textContent=
+    odiaNumber(filtered.length);
 
-  document.getElementById('count').textContent=
-    `ମୋଟ ${list.length}ଟି ରେକର୍ଡ ଦେଖାଯାଉଛି।`;
+  document.getElementById("resultInfo").textContent=
+    `${odiaNumber(filtered.length)}ଟି ରେକର୍ଡ ଦେଖାଯାଉଛି।`;
 }
 
-async function load(){
+document.getElementById("search")
+  .addEventListener("input",render);
 
-  statusEl.textContent='Data Loading…';
-  statusEl.className='status';
+document.getElementById("type")
+  .addEventListener("change",render);
 
-  try{
-
-    const res=await fetch(API+'?action=data&callback=');
-
-    if(!res.ok){
-      throw new Error('Network response error');
-    }
-
-    const text=await res.text();
-
-    let data;
-
-    try{
-      data=JSON.parse(text);
-    }catch{
-      const match=text.match(/\{[\s\S]*\}/);
-
-      if(!match){
-        throw new Error('Invalid API response');
-      }
-
-      data=JSON.parse(match[0]);
-    }
-
-    all=data.donations||data.donationData||[];
-
-    if(!Array.isArray(all)){
-      throw new Error('Invalid donation data');
-    }
-
-    statusEl.textContent='Live Data';
-    statusEl.className='status live';
-
+document.getElementById("reset")
+  .addEventListener("click",()=>{
+    document.getElementById("search").value="";
+    document.getElementById("type").value="all";
     render();
+  });
 
-  }catch(e){
+render();
 
-    statusEl.textContent='Connection Error';
-    statusEl.className='status error';
-
-    document.getElementById('rows').innerHTML=
-      '<tr><td colspan="6" style="text-align:center;padding:22px">API connection ହୋଇନାହିଁ। Refresh କରନ୍ତୁ କିମ୍ବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</td></tr>';
-
-    document.getElementById('totalCount').textContent='—';
-    document.getElementById('visibleCount').textContent='—';
-    document.getElementById('count').textContent='';
-  }
-}
-
-document.getElementById('search')
-  .addEventListener('input',render);
-
-document.getElementById('type')
-  .addEventListener('change',render);
-
-document.getElementById('refresh')
-  .addEventListener('click',load);
-
-load();
 </script>
 
 </body>
