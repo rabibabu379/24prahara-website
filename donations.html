@@ -9,7 +9,7 @@
 
 <style>
 .donation-main{max-width:1100px;margin:24px auto;padding:0 14px}
-.page-title{background:#f5ead4;border:1px solid #d6b46c;border-radius:12px;padding:16px 18px;margin-bottom:18px;color:#741827}
+.page-title{background:#f5ead4;border:1px solid #d6b46c;border-radius:12px;padding:16px 18px;margin:0 0 18px;color:#741827}
 .panel{background:#fff;border:1px solid #e7cda8;border-radius:13px;padding:18px;margin-bottom:18px}
 .panel h2{color:#651b24;margin:0 0 10px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
@@ -17,7 +17,7 @@
 .stat strong{display:block;font-size:24px;color:#651b24;margin-top:5px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .controls input,.controls select{padding:11px 12px;border:1px solid #c9a67c;border-radius:8px;font:inherit;flex:1;min-width:180px;background:#fff}
-.btn{background:#651b24;color:white;border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer}
+.btn{background:#651b24;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer}
 .tablewrap{overflow:auto;background:#fff;border:1px solid #e4c9a4;border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:700px}
 th,td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left}
@@ -38,19 +38,23 @@ tr:nth-child(even){background:#fffaf4}
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <img src="logo.png" alt="Logo" style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px" onerror="this.style.display='none'">
+  <img src="logo.png" alt="Logo"
+  style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px"
+  onerror="this.style.display='none'">
   <div>
     <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
     <p>ପଞ୍ଚମ ବାର୍ଷିକ • ଗୁଣପୁର, ଓଡ଼ିଶା</p>
   </div>
 </header>
 
+<!-- NAVIGATION -->
 <nav>
   <a href="index.html">Home</a>
   <a href="membership.html">Membership</a>
   <a href="receipts.html">Receipts</a>
-  <a href="donations.html">Donations</a>
+  <a href="donations.html" class="active">Donations</a>
   <a href="kirtan.html">Kirtan Mandali</a>
   <a href="notice.html">Notice</a>
   <a href="gallery.html">Gallery</a>
@@ -59,10 +63,12 @@ tr:nth-child(even){background:#fffaf4}
   <a href="kharcha.html">Kharcha</a>
 </nav>
 
+<!-- NOTICE TICKER -->
 <div class="notice-scroll">
   <span>ଗୁଜବରେ ବିଶ୍ୱାସ କରନ୍ତୁ ନାହିଁ। ଗୁଜବ ପ୍ରଚାର କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପ୍ରମାଣ ମାଗନ୍ତୁ। ସତ୍ୟକୁ ଜାଣନ୍ତୁ, ଦାୟିତ୍ୱବାନ ହୁଅନ୍ତୁ।</span>
 </div>
 
+<!-- MAIN CONTENT -->
 <main class="donation-main">
 
   <div class="page-title">
@@ -74,7 +80,8 @@ tr:nth-child(even){background:#fffaf4}
     ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ରକ୍ଷା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। କେବଳ ଶେଷ ନାମ ପ୍ରଦର୍ଶିତ ହେବ।
   </div>
 
-  <div class="panel">
+  <section class="panel">
+
     <div>
       <span id="status" class="status">Data Loading…</span>
     </div>
@@ -84,6 +91,7 @@ tr:nth-child(even){background:#fffaf4}
         ମୋଟ ରେକର୍ଡ
         <strong id="totalCount">—</strong>
       </div>
+
       <div class="stat">
         ଦେଖାଯାଉଥିବା ରେକର୍ଡ
         <strong id="visibleCount">—</strong>
@@ -91,7 +99,8 @@ tr:nth-child(even){background:#fffaf4}
     </div>
 
     <div class="controls">
-      <input id="search" type="search" placeholder="ଦାତାଙ୍କ ନାମ / ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ">
+      <input id="search" type="search"
+      placeholder="ଦାତାଙ୍କ ନାମ / ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ">
 
       <select id="type">
         <option value="">ସମସ୍ତ ଦାନ</option>
@@ -114,19 +123,23 @@ tr:nth-child(even){background:#fffaf4}
             <th>ରାଶି (₹)</th>
           </tr>
         </thead>
+
         <tbody id="rows">
           <tr>
-            <td colspan="6" style="text-align:center">Data loading…</td>
+            <td colspan="6" style="text-align:center">
+              Data loading…
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <p class="muted" id="count"></p>
-  </div>
 
+  </section>
 </main>
 
+<!-- FOOTER -->
 <footer>
   <strong>🙏 ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ ଚରଣରେ ସମର୍ପିତ।</strong>
   <div class="dev">Designed &amp; Developed by Rabi Narayan Panda</div>
@@ -153,43 +166,61 @@ function escapeHTML(s){
   }[c]));
 }
 
-/* Donor name privacy */
+/* PUBLIC NAME MASKING */
 function maskName(name){
-  const parts=val(name).trim().split(/\s+/).filter(Boolean);
 
-  if(!parts.length) return '—';
-  if(parts.length===1) return '*';
+  const parts=String(name||'')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if(parts.length===0){
+    return '—';
+  }
+
+  if(parts.length===1){
+    return '*';
+  }
 
   const surname=parts[parts.length-1];
-  return parts.slice(0,-1).map(()=>'*').join(' ')+' '+surname;
+
+  const maskedParts=parts
+    .slice(0,-1)
+    .map(()=>'*****');
+
+  maskedParts.push(surname);
+
+  return maskedParts.join(' ');
 }
 
 function render(){
 
-  const q=document.getElementById('search').value.trim().toLowerCase();
+  const q=document.getElementById('search')
+    .value.trim().toLowerCase();
+
   const t=document.getElementById('type').value;
 
   const list=all.filter(d=>{
 
-    const name=val(d.donorName||d.name).toLowerCase();
-    const item=val(d.itemName).toLowerCase();
+    const originalName=val(d.donorName||d.name);
+    const item=val(d.itemName);
     const typ=val(d.donationType).toLowerCase();
 
     const cash=typ.includes('cash') ||
       typ.includes('ନଗଦ') ||
-      (!d.itemName && d.amount);
+      (!item && d.amount);
 
-    const isItem=!!d.itemName ||
+    const isItem=!!item ||
       typ.includes('item') ||
       typ.includes('ସାମଗ୍ରୀ');
 
-    const searchMatch=!q||
-      name.includes(q)||
-      item.includes(q)||
+    const searchMatch=!q ||
+      originalName.toLowerCase().includes(q) ||
+      item.toLowerCase().includes(q) ||
       typ.includes(q);
 
-    const typeMatch=!t||
-      (t==='cash'&&cash)||
+    const typeMatch=!t ||
+      (t==='cash'&&cash) ||
       (t==='item'&&isItem);
 
     return searchMatch&&typeMatch;
@@ -205,14 +236,20 @@ function render(){
         <td>${escapeHTML(donor)}</td>
         <td>${escapeHTML(d.donationType)}</td>
         <td>${escapeHTML(d.itemName)}</td>
-        <td>${escapeHTML([val(d.quantity),val(d.unit)].filter(Boolean).join(' '))}</td>
-        <td>${d.amount?'₹'+Number(d.amount).toLocaleString('en-IN'):''}</td>
+        <td>${escapeHTML(
+          [val(d.quantity),val(d.unit)]
+          .filter(Boolean).join(' ')
+        )}</td>
+        <td>${d.amount
+          ?'₹'+Number(d.amount).toLocaleString('en-IN')
+          :''}</td>
       </tr>`;
 
     }).join('')
     :'<tr><td colspan="6" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
 
   document.getElementById('totalCount').textContent=all.length;
+
   document.getElementById('visibleCount').textContent=list.length;
 
   document.getElementById('count').textContent=
@@ -228,7 +265,9 @@ async function load(){
 
     const res=await fetch(API+'?action=data&callback=');
 
-    if(!res.ok) throw new Error('Network response error');
+    if(!res.ok){
+      throw new Error('Network response error');
+    }
 
     const text=await res.text();
 
@@ -238,7 +277,11 @@ async function load(){
       data=JSON.parse(text);
     }catch{
       const match=text.match(/\{[\s\S]*\}/);
-      if(!match) throw new Error('Invalid API response');
+
+      if(!match){
+        throw new Error('Invalid API response');
+      }
+
       data=JSON.parse(match[0]);
     }
 
@@ -267,9 +310,14 @@ async function load(){
   }
 }
 
-document.getElementById('search').addEventListener('input',render);
-document.getElementById('type').addEventListener('change',render);
-document.getElementById('refresh').addEventListener('click',load);
+document.getElementById('search')
+  .addEventListener('input',render);
+
+document.getElementById('type')
+  .addEventListener('change',render);
+
+document.getElementById('refresh')
+  .addEventListener('click',load);
 
 load();
 </script>
