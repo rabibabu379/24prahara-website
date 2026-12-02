@@ -19,7 +19,6 @@ table{border-collapse:collapse;width:100%;min-width:650px}
 th,td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left}
 th{background:#651b24;color:#fff;position:sticky;top:0}
 tr:nth-child(even){background:#fffaf4}
-.status-pill{display:inline-block;background:#f4e5d1;color:#651b24;padding:4px 8px;border-radius:20px;font-size:12px}
 .note{background:#fff7e7;border:1px solid #d8b66d;color:#65461c;padding:12px 15px;border-radius:10px;margin:14px 0}
 @media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
 </style>
@@ -58,7 +57,7 @@ tr:nth-child(even){background:#fffaf4}
   </div>
 
   <div class="note">
-    ସଦସ୍ୟ ଓ ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। ଫୋନ୍ ନମ୍ବର ଓ ଠିକଣା ପ୍ରକାଶ କରାଯାଇନାହିଁ। ₹୩,୦୦୦ କିମ୍ବା ତାଠାରୁ ଅଧିକ ରାଶିକୁ Membership ଭାବେ ଚିହ୍ନିତ କରାଯାଇଛି।
+    ସଦସ୍ୟ ଓ ଦାନଦାତାଙ୍କ ଗୋପନୀୟତା ପାଇଁ ନାମର ପ୍ରଥମ ଓ ମଧ୍ୟମ ଅଂଶ ଲୁଚାଯାଇଛି। ଫୋନ୍ ନମ୍ବର ଓ ଠିକଣା ପ୍ରକାଶ କରାଯାଇନାହିଁ।
   </div>
 
   <div class="stats">
@@ -79,13 +78,6 @@ tr:nth-child(even){background:#fffaf4}
       <option value="OldNBook3">OldNBook3 (201–218)</option>
       <option value="NewNBook1">NewNBook1 (1–13)</option>
     </select>
-
-    <select id="status">
-      <option value="all">ସମସ୍ତ Status</option>
-      <option value="Membership">Membership</option>
-      <option value="Pending">Pending</option>
-      <option value="Other">ଅନ୍ୟାନ୍ୟ</option>
-    </select>
   </div>
 
   <div class="tablewrap">
@@ -95,7 +87,6 @@ tr:nth-child(even){background:#fffaf4}
           <th>Receipt No.</th>
           <th>ନାମ</th>
           <th>ରାଶି (₹)</th>
-          <th>Status</th>
           <th>Book</th>
         </tr>
       </thead>
@@ -543,8 +534,8 @@ const rawData = `
 `;
 
 const receipts=rawData.trim().split('\n').map(line=>{
-  const [receipt,name,amount,status,book]=line.split('|');
-  return {receipt,name,amount:Number(amount),status,book};
+  const [receipt,name,amount,_status,book]=line.split('|');
+  return {receipt,name,amount:Number(amount),book};
 });
 
 const odiaDigits='୦୧୨୩୪୫୬୭୮୯';
@@ -563,39 +554,25 @@ function esc(s){
   }[c]));
 }
 
-function getStatus(r){
-  if(Number(r.amount)>=3000) return 'Membership';
-  if(r.status.toLowerCase().includes('pending')) return 'Pending';
-  return r.status==='—'?'—':r.status;
-}
-
 function render(){
   const q=document.getElementById('search').value.trim().toLowerCase();
   const b=document.getElementById('book').value;
-  const s=document.getElementById('status').value;
 
   const filtered=receipts.filter(r=>{
-    const st=getStatus(r);
-    const statusMatch=s==='all'||
-      (s==='Other'&&st!=='Membership'&&st!=='Pending')||
-      st===s;
-
-    return (b==='all'||r.book===b)&&statusMatch&&
+    return (b==='all'||r.book===b)&&
       (!q||r.name.toLowerCase().includes(q)||r.receipt.toLowerCase().includes(q));
   });
 
   document.getElementById('rows').innerHTML=filtered.length
     ?filtered.map(r=>{
-      const st=getStatus(r);
       return `<tr>
         <td>${esc(odiaNumber(r.receipt))}</td>
         <td>${esc(r.name)}</td>
         <td>₹${Number(r.amount).toLocaleString('en-IN')}</td>
-        <td><span class="status-pill">${esc(st)}</span></td>
         <td>${esc(r.book)}</td>
       </tr>`;
     }).join('')
-    :'<tr><td colspan="5" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
+    :'<tr><td colspan="4" style="text-align:center;padding:22px">କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ</td></tr>';
 
   document.getElementById('count').textContent=odiaNumber(filtered.length);
   document.getElementById('sum').textContent='₹'+
@@ -606,7 +583,6 @@ function render(){
 
 document.getElementById('search').addEventListener('input',render);
 document.getElementById('book').addEventListener('change',render);
-document.getElementById('status').addEventListener('change',render);
 render();
 </script>
 </body>
