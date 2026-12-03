@@ -112,6 +112,69 @@
   .book-heading h2 { font-size: 18px; }
   .book-total { font-size: 15px; }
 }
+
+/* Header Logo Size */
+.site-header {
+  padding: 18px 12px !important;
+}
+.site-header .logo {
+  display: block;
+  width: 260px !important;
+  max-width: 70vw !important;
+  height: auto !important;
+  max-height: 220px !important;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.site-header .header-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  text-align: center !important;
+}
+
+/* Continuous Scrolling Ticker */
+.notice-scroll {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #751b29;
+  color: #fff8e8;
+  padding: 12px 0;
+  border-top: 2px solid #d5ad58;
+  border-bottom: 2px solid #d5ad58;
+}
+.notice-scroll div {
+  display: inline-block;
+  width: max-content;
+  white-space: nowrap;
+  padding-left: 100vw;
+  animation: receiptTickerMove 28s linear infinite;
+  font-weight: bold;
+  font-size: 16px;
+}
+.notice-scroll:hover div {
+  animation-play-state: paused;
+}
+@keyframes receiptTickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Receipt Warning */
+.receipt-warning {
+  background: #fff0ed;
+  border: 1px solid #c84b43;
+  border-left: 5px solid #a51e2b;
+  color: #761c25;
+  padding: 15px;
+  margin: 18px 15px;
+  border-radius: 8px;
+  line-height: 1.8;
+  font-size: 15px;
+}
 </style>
 </head>
 
@@ -144,6 +207,14 @@
   <div>
     ଗୁଜବରେ ବିଶ୍ୱାସ କରନ୍ତୁ ନାହିଁ। ଗୁଜବ ପ୍ରଚାର କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପ୍ରମାଣ ମାଗନ୍ତୁ। ସତ୍ୟକୁ ଜାଣନ୍ତୁ, ଦାୟିତ୍ୱବାନ ହୁଅନ୍ତୁ।
   </div>
+</div>
+
+<div class="receipt-warning">
+  <strong>⚠️ ଜରୁରୀ ସୂଚନା:</strong>
+  କମିଟିକୁ ଦାନ ରାଶି ପ୍ରଦାନ କରିବା ସମୟରେ ନିଶ୍ଚିତ ଭାବରେ
+  ଅଫିସିଆଲ୍ ରସିଦ ଗ୍ରହଣ କରନ୍ତୁ।
+  ବିନା ରସିଦରେ କୌଣସି ବ୍ୟକ୍ତିଙ୍କୁ ଦିଆଯାଇଥିବା ଅର୍ଥର
+  ଦାୟିତ୍ୱ କମିଟି ବହନ କରିବ ନାହିଁ।
 </div>
 
 <main class="receipt-container">
@@ -610,7 +681,8 @@ const DATA = [
 ["NewNBook1",12,"RMC. Gunupur",null],
 ["NewNBook1",13,"TNR Tiles Gallery",null]
 ];
-  const BOOKS = [
+
+const BOOKS = [
   {id:"NBook1", name:"ସାଧାରଣ ରସିଦ ବହି ନମ୍ବର ୧"},
   {id:"NBook2", name:"ସାଧାରଣ ରସିଦ ବହି ନମ୍ବର ୨"},
   {id:"NBook3", name:"ସାଧାରଣ ରସିଦ ବହି ନମ୍ବର ୩"},
