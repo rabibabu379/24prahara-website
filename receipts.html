@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="or">
 <head>
@@ -113,26 +114,35 @@
   .book-total { font-size: 15px; }
 }
 
-/* Header Logo Size */
-.site-header {
-  padding: 6px 3px !important;
+/* Membership Page Style Header */
+.receipt-header {
+  background: #681b25 !important;
+  color: #fff !important;
+  text-align: center;
+  padding: 22px 12px 26px !important;
 }
-.site-header .logo {
-  display: block;
-  width: 260px !important;
-  max-width: 70vw !important;
-  height: auto !important;
-  max-height: 220px !important;
-  object-fit: contain;
-  margin: 0 auto;
-}
-.site-header .header-content {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
+.receipt-header .header-content {
+  display: block !important;
   text-align: center !important;
+}
+.receipt-header .header-content h2 {
+  color: #fff !important;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+.receipt-header .header-content p {
+  color: #f4d9a7 !important;
+  font-size: 16px;
+  margin: 0;
+}
+@media(max-width:600px) {
+  .receipt-header .header-content h2 {
+    font-size: 21px;
+  }
+  .receipt-header .header-content p {
+    font-size: 13px;
+  }
 }
 
 /* Continuous Scrolling Ticker */
@@ -175,18 +185,34 @@
   line-height: 1.8;
   font-size: 15px;
 }
+
+/* Donor Name Privacy Notice */
+.privacy-notice {
+  background: #fff8e9;
+  border: 1px solid #d9b76e;
+  border-left: 5px solid #a77a27;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 18px 15px;
+  color: #68451e;
+  line-height: 1.9;
+  font-size: 15px;
+}
+.privacy-notice strong {
+  color: #701b25;
+  display: block;
+  margin-bottom: 7px;
+  font-size: 17px;
+}
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
+<header class="site-header receipt-header">
   <div class="header-content">
-    <img src="logo.png" alt="24 Prahara Logo" class="logo">
-    <div>
-      <h2>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି, ଗୁଣପୁର</h2>
-      <p>ପଞ୍ଚମ ବାର୍ଷିକ ୨୪ ପ୍ରହର ଅଖଣ୍ଡ ନାମଯଜ୍ଞ ମହୋତ୍ସବ ୨୦୨୬</p>
-    </div>
+    <h2>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି, ଗୁଣପୁର</h2>
+    <p>ପଞ୍ଚମ ବାର୍ଷିକ · ୨୪ ପ୍ରହର ଅଖଣ୍ଡ ନାମଯଜ୍ଞ ମହୋତ୍ସବ ୨୦୨୬</p>
   </div>
 </header>
 
@@ -215,6 +241,15 @@
   ଅଫିସିଆଲ୍ ରସିଦ ଗ୍ରହଣ କରନ୍ତୁ।
   ବିନା ରସିଦରେ କୌଣସି ବ୍ୟକ୍ତିଙ୍କୁ ଦିଆଯାଇଥିବା ଅର୍ଥର
   ଦାୟିତ୍ୱ କମିଟି ବହନ କରିବ ନାହିଁ।
+</div>
+
+<div class="privacy-notice">
+  <strong>ଦାତାଙ୍କ ନାମ ସମ୍ବନ୍ଧୀୟ ସୂଚନା</strong>
+  କମିଟିର କିଛି ସଦସ୍ୟ ଓ କିଛି ଦାତାଙ୍କ ଅନୁରୋଧକୁ ସମ୍ମାନ ଜଣାଇ,
+  ଦାତା/ସଦସ୍ୟଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ନାମ ପ୍ରଦର୍ଶନ କରାଯାଉନାହିଁ।
+  ପ୍ରଥମ ଓ ମଧ୍ୟମ ନାମର ସ୍ଥାନରେ * ଚିହ୍ନ ଦେଖାଯିବ;
+  କେବଳ ଶେଷ ନାମ ପ୍ରଦର୍ଶିତ ହେବ।
+  ଗୋଟିଏ ନାମ ଥିଲେ ତାହାର ସ୍ଥାନରେ * ଦେଖାଯିବ।
 </div>
 
 <main class="receipt-container">
@@ -793,6 +828,22 @@ function renderReceipts() {
 
 document.getElementById("searchInput").addEventListener("input", renderReceipts);
 document.getElementById("bookFilter").addEventListener("change", renderReceipts);
+
+/* Disable Right-click on the entire page */
+document.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  return false;
+}, true);
+
+/* Block secondary mouse button */
+document.addEventListener("mousedown", function(event) {
+  if (event.button === 2) {
+    event.preventDefault();
+    event.stopPropagation();
+    return false;
+  }
+}, true);
 
 renderReceipts();
 </script>
