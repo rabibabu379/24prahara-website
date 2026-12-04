@@ -8,6 +8,24 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    .site-header {
+      text-align: center;
+      padding: 22px 15px;
+    }
+
+    .header-content {
+      display: block;
+      text-align: center;
+    }
+
+    .header-content h1 {
+      margin: 0 0 8px;
+    }
+
+    .header-content p {
+      margin: 5px 0;
+    }
+
     .kharcha-content {
       max-width: 1000px;
       margin: 45px auto;
@@ -39,6 +57,46 @@
       font-size: 17px;
       line-height: 1.8;
     }
+
+    /* Scrolling Notice */
+    .notice-scroll {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: #7b1424;
+      color: #fff;
+      padding: 10px 0;
+      border-bottom: 2px solid #c69b3c;
+    }
+
+    .notice-scroll-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: notice-marquee 22s linear infinite;
+    }
+
+    .notice-scroll:hover .notice-scroll-content {
+      animation-play-state: paused;
+    }
+
+    @keyframes notice-marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kharcha-card {
+        padding: 35px 15px;
+      }
+
+      .kharcha-card h2 {
+        font-size: 23px;
+      }
+    }
   </style>
 </head>
 
@@ -47,12 +105,9 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="header-content">
-      <img src="logo.png" alt="24 Prahara Logo" class="logo">
-      <div>
-        <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
-        <p>ଗୁଣପୁର, ଓଡ଼ିଶା</p>
-        <p>ପଞ୍ଚମ ବାର୍ଷିକ ୨୪ ପ୍ରହର ଅଖଣ୍ଡ ନାମଯଜ୍ଞ ମହୋତ୍ସବ – ୨୦୨୬</p>
-      </div>
+      <h1>୨୪ ପ୍ରହର ନାମଯଜ୍ଞ ପରିଚାଳନା କମିଟି</h1>
+      <p>ଗୁଣପୁର, ଓଡ଼ିଶା</p>
+      <p>ପଞ୍ଚମ ବାର୍ଷିକ ୨୪ ପ୍ରହର ଅଖଣ୍ଡ ନାମଯଜ୍ଞ ମହୋତ୍ସବ – ୨୦୨୬</p>
     </div>
   </header>
 
@@ -81,9 +136,7 @@
   <main class="kharcha-content">
     <div class="kharcha-card">
       <h1>ଖର୍ଚ୍ଚର ସମ୍ପୂର୍ଣ୍ଣ ବିବରଣୀ</h1>
-
       <h2>Will Be Updated Soon</h2>
-
       <p>
         ମହୋତ୍ସବର ଖର୍ଚ୍ଚ ସମ୍ବନ୍ଧୀୟ ସମ୍ପୂର୍ଣ୍ଣ ବିବରଣୀ
         ଖୁବ୍ ଶୀଘ୍ର ଏହି ପୃଷ୍ଠାରେ ଅପଡେଟ୍ କରାଯିବ।
